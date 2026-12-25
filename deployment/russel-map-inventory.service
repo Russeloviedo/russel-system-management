@@ -1,0 +1,12 @@
+[Unit]
+Description=Revisión local de Russel System Management (RSM)
+
+[Service]
+Type=oneshot
+ExecStart=%h/Russel-System-Map/rsm maintain
+WorkingDirectory=%h/Russel-System-Map
+UMask=0077
+Nice=12
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+TimeoutStartSec=120

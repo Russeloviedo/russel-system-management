@@ -1,0 +1,107 @@
+* {
+  box-sizing: border-box;
+}
+:root,
+body {
+  /* Design Tokens — Semántica institucional y superficies (Modo claro) */
+  --accent: #EA580C;
+  --accent-hover: #C2410C;
+  --accent-soft: #FFF1E6;
+  --accent-dark-txt: #C2410C;
+  --pmn-bg: #EEF2F7;
+  --ink: #182230;
+  --ink-strong: #182230;
+  --slate: #475569;
+  --mute: #64748B;
+  --mute-soft: #94A3B8;
+  --bg: #F8FAFC;
+  --bg2: #F1F5F9;
+  --card: #FFFFFF;
+  --line: #CBD5E1;
+  --line-soft: #E2E8F0;
+  --dot: #CBD5E1;
+  --soft: rgba(234, 88, 12, 0.10);
+  --nav-bg: #182230;
+  --nav-bg-2: #0F172A;
+  --nav-ink: #F8FAFC;
+  --nav-mute: #94A3B8;
+  --nav-line: #273449;
+  --blue: #2563EB;
+  --red: #DC2626;
+  --amber: #D97706;
+  --yellow: #D97706;
+  --green: #16A34A;
+  --purple: #7C3AED;
+  --turq: #0D9488;
+  --wire: #64748B;
+  --shade: rgba(24, 34, 48, 0.06);
+  --rad-sm: 6px;
+  --rad-md: 8px;
+  --rad-lg: 10px;
+  --fs-xs: 12.5px;
+  --fs-sm: 14px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --a: 100%;
+  font: 14.5px/1.45 Ubuntu, "DejaVu Sans", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color-scheme: light;
+}
+body.dark {
+  --bg: #0F172A;
+  --bg2: #1E293B;
+  --card: #162032;
+  --ink: #F1F5F9;
+  --ink-strong: #F8FAFC;
+  --slate: #CBD5E1;
+  --mute: #94A3B8;
+  --mute-soft: #64748B;
+  --line: #334155;
+  --line-soft: #1E293B;
+  --dot: #334155;
+  --soft: rgba(234, 88, 12, 0.16);
+  --nav-bg: #0B1120;
+  --nav-bg-2: #060A14;
+  --nav-ink: #F8FAFC;
+  --nav-mute: #94A3B8;
+  --nav-line: #1E293B;
+  --accent: #F97316;
+  --accent-hover: #EA580C;
+  --accent-soft: rgba(234, 88, 12, 0.18);
+  --accent-dark-txt: #FDBA74;
+  --pmn-bg: #1E293B;
+  --green: #22C55E;
+  --blue: #60A5FA;
+  --purple: #A78BFA;
+  --red: #F87171;
+  --amber: #FBBF24;
+  --yellow: #FBBF24;
+  --turq: #2DD4BF;
+  --wire: #64748B;
+  --shade: rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+header,
+#bar,
+footer,
+.row,
+.brand,
+.buttons,
+nav,
+#crumbs,
+.search,
+.summary,
+.hero,
+.tabs,
+.toolbar,
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

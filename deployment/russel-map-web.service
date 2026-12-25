@@ -1,0 +1,10 @@
+[Unit]
+Description=Russel System Management (RSM) · interfaz local
+
+[Service]
+Type=simple
+ExecStart=%h/Russel-System-Map/abrir.py --server
+WorkingDirectory=%h/Russel-System-Map
+UMask=0077
+Restart=on-failure
+RestartSec=5s

@@ -1,0 +1,102 @@
+#!/usr/bin/python3
+"""CLI local. Entrada JSON, salida JSON. No lee conversaciones."""
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+from rsm_core.api import HOST, action, query, readonly
+from rsm_core.inventory import inventory, job
+from rsm_core.store import BASE, backup, connect, dump, get, init
+from rsm_core.tracking import periodic, report
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument(
+        "op",
+        choices=sorted(
+            readonly
+            | {
+                "session",
+                "task",
+                "plan",
+                "guide",
+                "experience",
+                "backup",
+                "scan",
+                "import",
+                "export",
+                "check",
+                "schedule",
+                "credentials",
+                "maintain",
+            }
+        ),
+    )
+    p.add_argument("arg", nargs="?", default="{}")
+    args = p.parse_args()
+    op = args.op
+    if op == "credentials":
+        import socket
+
+        with socket.socket(socket.AF_UNIX) as s:
+            s.connect(
+                str(Path(os.environ.get("XDG_RUNTIME_DIR", BASE)) / "russel-map.sock")
+            )
+            s.sendall(b"read")
+            return {"url": "http://" + HOST + "/api/", "token": s.recv(128).decode()}
+    init()
+    if op == "maintain":
+        inventory()
+        periodic()
+        return job
+    if op == "scan":
+        inventory()
+        return job
+    if op == "backup":
+        return backup()
+    if op == "check":
+        with connect() as c:
+            return {
+                "integrity": c.execute("pragma integrity_check").fetchone()[0],
+                "foreignKeys": len(c.execute("pragma foreign_key_check").fetchall()),
+                "sync": get(c, "sync"),
+            }
+    if op == "export":
+        return action("export", {})
+    if op == "schedule":
+        with connect() as c:
+            period = get(c, "config", {}).get("reports", "Manual")
+            if period != "Manual":
+                return report(c, period, save=True)
+            return "Manual"
+    if op == "import":
+        return action("restore", json.loads(Path(args.arg).read_text()))
+    payload = json.loads(sys.stdin.read() if args.arg == "-" else args.arg)
+    if op in readonly:
+        return query(op, payload)
+    if op == "plan":
+        return action("plan", payload)
+    if op == "guide":
+        return action("projectGuide", payload)
+    nodeid = payload.pop("node")
+    payload.setdefault("origin", "CLI local")
+    return action(
+        "entry",
+        {
+            "node": nodeid,
+            "id": payload.pop("id", None) if op=="task" else None,
+            "revision": payload.pop("revision", None) if op=="task" else None,
+            "kind": {"session": "Sesión", "task": "Tarea", "experience": "Experiencia"}[
+                op
+            ],
+            "values": payload,
+        },
+    )
+
+
+if __name__ == "__main__":
+    print(dump(main()))

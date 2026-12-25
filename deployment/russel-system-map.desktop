@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Russel System Management (RSM)
+Comment=Administración inteligente de sistemas Linux, diagnóstico e ingeniería de contexto para IA
+Exec=russel-system-map
+Icon=/usr/lib/russel-system-map/v2/icon.svg
+Terminal=false
+Categories=Utility;
+StartupWMClass=russel-system-map

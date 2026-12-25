@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Russel System Management (RSM) · Inventario al iniciar sesión
+Exec=/usr/bin/systemctl --user --no-block start russel-map-inventory.service
+Terminal=false
+NoDisplay=true

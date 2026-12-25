@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Russel System Management (RSM)</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/styles/tokens.css" />
+    <link rel="stylesheet" href="/styles/layout.css" />
+    <link rel="stylesheet" href="/styles/components.css" />
+    <link rel="stylesheet" href="/styles/diagrams.css" />
+    <link rel="stylesheet" href="/styles/panels.css" />
+  </head>
+  <body>
+    <header>
+      <nav id="menus"></nav>
+      <div class="brand">
+        <span class="brandLogo">RSM</span>
+        <span class="brandText">
+          <strong>Russel System Management</strong>
+          <small>Administración · Diagnóstico · Ingeniería de Contexto IA</small>
+        </span>
+      </div>
+      <div class="headActions">
+        <label class="search headSearch">
+          <i data-lucide="search"></i>
+          <input
+            id="query"
+            placeholder="Buscar componente, error, servicio…"
+            aria-label="Buscar en el inventario"
+          />
+          <kbd>Ctrl + K</kbd>
+        </label>
+        <button id="termButton" data-do="openTerm" aria-controls="chatSide" aria-expanded="false" title="Abrir terminal">
+          <i data-lucide="terminal"></i>Terminal
+        </button>
+        <button id="aiButton" data-do="openChat" aria-controls="chatSide" aria-expanded="false">
+          <i data-lucide="sparkles"></i>IA
+        </button>
+      </div>
+    </header>
+    <div id="bar">
+      <button data-do="sidebar" aria-controls="rail" aria-expanded="false" title="Panel izquierdo">
+        <i data-lucide="panel-left"></i>
+      </button>
+      <div class="buttons">
+        <button data-do="back" title="Atrás">
+          <i data-lucide="arrow-left"></i></button
+        ><button data-do="forward" title="Adelante">
+          <i data-lucide="arrow-right"></i></button
+        ><button data-do="up" title="Subir">
+          <i data-lucide="arrow-up"></i>
+        </button>
+      </div>
+      <div id="crumbs"></div>
+      <div class="buttons" id="density" role="group" aria-label="Nivel de información">
+        <button data-do="density" data-id="brief">Resumido</button>
+        <button data-do="density" data-id="full">Completo</button>
+      </div>
+      <div class="buttons" id="modes"></div>
+      <button data-do="scan" id="sync" title="Revisar inventario">
+        <i data-lucide="refresh-cw"></i><span>Revisar inventario</span></button
+      ><button data-do="theme" id="theme"></button
+      ><button data-do="aside" title="Panel derecho"><i data-lucide="panel-right"></i></button>
+    </div>
+    <div id="workspace">
+      <div id="leftMenu">
+        <aside id="rail" aria-label="Secciones"></aside>
+        <aside id="sectionMenu" aria-label="Secciones de la categoría" hidden></aside>
+      </div>
+      <main id="center"></main>
+      <aside id="inspector"></aside>
+      <aside id="chatSide" aria-label="Panel lateral" hidden></aside>
+    </div>
+    <section id="iconLegendDrawer" aria-label="Guía de iconos" hidden></section>
+    <footer id="foot"></footer>
+    <div id="toast" hidden></div>
+    <dialog id="dlg"></dialog>
+    <input id="load" type="file" accept=".json" hidden />
+    <script src="vendor/lucide.min.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/assistant.js"></script>
+    <script src="js/term.js"></script>
+    <script src="js/errors.js"></script>
+    <script src="js/diagrams.js"></script>
+    <script src="js/views.js"></script>
+    <script src="js/maintenance.js"></script>
+    <script src="js/inspector.js"></script>
+    <script src="js/forms.js"></script>
+  </body>
+</html>
