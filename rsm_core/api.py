@@ -524,6 +524,8 @@ def _check_bwrap_available() -> bool:
                 "bwrap",
                 "--ro-bind", "/usr", "/usr",
                 "--ro-bind", "/bin", "/bin",
+                "--ro-bind", "/lib", "/lib",
+                *(["--ro-bind", "/lib64", "/lib64"] if Path("/lib64").exists() else []),
                 "--unshare-net",
                 "--die-with-parent",
                 "/bin/bash", "-c", "exit 0",

@@ -376,7 +376,9 @@ button.on:hover {
 /* Russel Context Engine (RCE) popover controls */
 #nodeAiPop { max-width: 350px; max-height: 440px; overflow-y: auto; }
 .aiPopControls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); font-size: 11px; }
-.aiPopControls select { flex: 1; font-size: 11px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.aiPopControls select { flex: 1; font-size: 11px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.20); color: var(--fg); transition: background 160ms ease; }
+:root[data-theme="dark"] .aiPopControls select { background: rgba(15, 23, 42, 0.20); }
+#nodeAiPop:hover .aiPopControls select { background: var(--bg); }
 .rceRedactLbl { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; color: var(--muted); }
 .aiPopGroup { margin-bottom: 6px; }
 .aiPopGroupTitle { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 4px 6px 2px; }

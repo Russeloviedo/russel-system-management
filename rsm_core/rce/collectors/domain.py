@@ -104,22 +104,16 @@ def collect_operating_system(c, n: dict[str, Any] | None = None) -> list[dict[st
 
 def collect_incidents(c, n: dict[str, Any] | None = None, category: str = "") -> list[dict[str, Any]]:
     ev: list[dict[str, Any]] = []
-    if n:
+    if n and n.get("id"):
         rows = [
             dict(r)
             for r in c.execute(
-                "SELECT id, title, severity, state, lifecycle_state, last_seen, occurrences_count FROM incidents WHERE component_id=? OR project_id=? OR app_name LIKE ? ORDER BY last_seen DESC LIMIT 10",
-                (n["id"], n["id"], f"%{n['name']}%"),
+                "SELECT id, title, severity, state, lifecycle_state, last_seen, occurrences_count FROM incidents WHERE component_id=? ORDER BY last_seen DESC LIMIT 10",
+                (n["id"],),
             )
         ]
     else:
-        rows = [
-            dict(r)
-            for r in c.execute(
-                "SELECT id, title, severity, state, lifecycle_state, last_seen, occurrences_count FROM incidents WHERE origin=? ORDER BY last_seen DESC LIMIT 8",
-                (category,),
-            )
-        ]
+        rows = []
     if rows:
         for r in rows[:6]:
             is_hist = r.get("lifecycle_state") in ("Histórico", "Resuelto") or r.get("state") in ("Solucionado", "Ignorado")

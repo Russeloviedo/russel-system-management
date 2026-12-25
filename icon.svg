@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#101d30"/><path d="M24 50L50 24L76 50L50 76Z" stroke="#75e5c6" fill="none" stroke-width="6"/><circle cx="50" cy="50" r="8" fill="white"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="24" fill="#101d30"/>
+  <line x1="33" y1="27" x2="25" y2="19" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="24" cy="18" r="4.5" fill="#ffffff"/>
+  <path d="M24 80V35L39 20H54C67.5 20 77 28.5 77 40C77 51 67.5 58.5 54 58.5H39V80H24Z" fill="#ffffff"/>
+  <path d="M39 33H52C58.5 33 63 35.8 63 40C63 44.2 58.5 47 52 47H39V33Z" fill="#101d30"/>
+  <path d="M31.5 73V37.5L42 26.5H53.5C63.5 26.5 70 32.2 70 40C70 47.6 63.5 52.8 53.5 52.8H41" fill="none" stroke="#101d30" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="41,54 54,54 78,80 62,80 41,58" fill="#ff6d15"/>
+  <line x1="46" y1="56" x2="64" y2="73" stroke="#101d30" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="64" cy="73" r="3.6" fill="#101d30"/>
+</svg>

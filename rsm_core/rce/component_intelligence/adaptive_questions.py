@@ -21,7 +21,7 @@ def generate_adaptive_questions(
             "id": qid,
             "purpose": purpose,
             "text": text,
-            "priority": 98 - len(out) * 2,
+            "priority": 70 - len(out) * 2,
             "adaptive": True,
             "adaptive_reason": reason,
             "trigger_evidences": trigger_ids,
